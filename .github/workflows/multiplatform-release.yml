@@ -117,6 +117,7 @@ jobs:
 
   macos:
     name: macOS (Desktop DMG)
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     defaults:
       run:
@@ -148,6 +149,7 @@ jobs:
 
   ios:
     name: iOS / Apple (SwiftUI PDFKit App)
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     defaults:
       run:
@@ -188,7 +190,7 @@ jobs:
   release:
     name: Publish GitHub Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [ android, windows, macos, ios ]
+    needs: [ android, windows ]
     runs-on: ubuntu-latest
     steps:
       - name: Download all artifacts
@@ -203,6 +205,4 @@ jobs:
             artifacts/freepdf-android-apk/*.apk
             artifacts/freepdf-android-aab/*.aab
             artifacts/freepdf-windows-msi/*.msi
-            artifacts/freepdf-macos-dmg/*.dmg
-            artifacts/freepdf-ios-simulator/*.zip
           generate_release_notes: true
